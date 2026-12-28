@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "tier": "tier1",
+    "generated_at_utc": "2026-12-28T06:47:40Z",
+    "generated_at_cst": "2026-12-28 14:47:40",
+    "config_file": "feeds_tier1_core_30min.json",
+    "max_age_hours": 72,
+    "sources_total": 25,
+    "sources_ok": 25,
+    "sources_error": 0,
+    "health_rate_pct": 100.0,
+    "total_items_72h": 5,
+    "total_items_24h": 2,
+    "elapsed_sec": 20.25,
+    "clustering": {
+      "raw_items": 6,
+      "l1_url_deduped": 1,
+      "l2_cluster_folded": 0,
+      "final_events": 5,
+      "multi_source_events": 1
+    },
+    "excerpts": {
+      "attempted": 5,
+      "enriched": 2,
+      "elapsed_sec": 6.11
+    },
+    "topics": {
+      "大模型/LLM": 2,
+      "Agent/编程": 1,
+      "开源发布": 1
+    },
+    "categories": {
+      "big_tech_labs": 5
+    }
+  },
+  "items": [
+    {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "published_at": "2026-12-27T14:50:31Z",
+      "published_ts": 1798383031,
+      "is_24h": true,
+      "summary": "",
+      "source_id": "google_deepmind_blog",
+      "source_name": "Google DeepMind Blog",
+      "category": "big_tech_labs",
+      "sub_category": "ai_lab_blog",
+      "region_lang": "Global/en",
+      "report_count": 2,
+      "also_reported_by": [
+        {
+          "source_name": "Google DeepMind News",
+          "category": "big_tech_labs",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "published_at": "2026-12-27T14:50:31Z"
+        }
+      ],
+      "topics": [
+        "大模型/LLM"
+      ],
+      "lang": "en",
+      "full_excerpt": "Preventing the use of Gemini for breaking widely used cryptographic schemes\n\nModern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer. In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.\n\nEarlier this month, such progress prompted a December 2 advisory from the National Security Agency, Cybersecurity and Infrastructure Security Agency, and Office of the National Cyber Director, urging an accelerated migration to post-quantum encryption. We joined seven other AI labs and internet companies in pledging our efforts to support this critical transition.\n\nAfter extensive discussions with defenders and engagement with the U.S. government, and consistent with our existing restrictions on risks such as cyberattacks and chemica…"
+    },
+    {
+      "title": "Some Claude Code on the web and Claude Cowork sessions unresponsive",
+      "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
+      "published_at": "2026-12-27T13:14:16Z",
+      "published_ts": 1798377256,
+      "is_24h": true,
+      "summary": "Dec 27 , 13:14 UTC Resolved - The issue affecting Claude Code on the web and Claude Cowork has been resolved. Some files in cloud sessions may be missing or damaged as a result. Check files from sessions, chats and project threads used between 02:40 PT / 10:4…",
+      "source_id": "anthropic_status_rss",
+      "source_name": "Anthropic Status",
+      "category": "big_tech_labs",
+      "sub_category": "ai_lab_status",
+      "region_lang": "US/en",
+      "report_count": 1,
+      "also_reported_by": [],
+      "topics": [
+        "Agent/编程",
+        "大模型/LLM"
+      ],
+      "lang": "en"
+    },
+    {
+      "title": "Secret scanning adds Anthropic and Baseten detectors",
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "published_at": "2026-12-26T20:43:11Z",
+      "published_ts": 1798317791,
+      "is_24h": false,
+      "summary": "This update expands secret scanning's detection coverage: The post Secret scanning adds Anthropic and Baseten detectors appeared first on The GitHub Blog .",
+      "source_id": "github_changelog",
+      "source_name": "GitHub Changelog",
+      "category": "big_tech_labs",
+      "sub_category": "cloud_dev_platform",
+      "region_lang": "US/en",
+      "report_count": 1,
+      "also_reported_by": [],
+      "topics": [
+        "开源发布"
+      ],
+      "lang": "en",
+      "full_excerpt": "December 26, 2026 • 1 minute read\n\nThis update expands secret scanning's detection coverage:\n\nWhen a Baseten API key is found in a public repository, GitHub reports it to Baseten through the secret scanning partnership program so the key can be revoked or rotated.\n\nPartner alerts notify the secret issuer when a secret is found in a public repository through the secret scanning partnership program . User alerts notify you when a secret is found in your repository.\n\nThe following detectors are now included in push protection by default. When push protection is enabled, commits that contain these secrets are blocked.\n\nThese updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection.\n\nLearn more about secret scanning and see the full list of supported secrets ."
+    },
+    {
+      "title": "When can you retire a signing algorithm?",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+      "published_at": "2026-12-25T12:30:00Z",
+      "published_ts": 1798201800,
+      "is_24h": false,
+      "summary": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...",
+      "source_id": "cncf_blog",
+      "source_name": "CNCF Blog",
+      "category": "big_tech_labs",
+      "sub_category": "cloud_dev_platform",
+      "region_lang": "Global/en",
+      "report_count": 1,
+      "also_reported_by": [],
+      "topics": [],
+      "lang": "en"
+    },
+    {
+      "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
+      "published_at": "2026-12-25T12:00:00Z",
+      "published_ts": 1798200000,
+      "is_24h": false,
+      "summary": "A request comes in over HTTP, a service publishes a message to Kafka, and another service picks it up. Both services create spans and nothing logs an error. But the consumer’s spans are in a different...",
+      "source_id": "cncf_blog",
+      "source_name": "CNCF Blog",
+      "category": "big_tech_labs",
+      "sub_category": "cloud_dev_platform",
+      "region_lang": "Global/en",
+      "report_count": 1,
+      "also_reported_by": [],
+      "topics": [],
+      "lang": "en"
+    }
+  ],
+  "sources_health": [
+    {
+      "id": "aws_news_blog_rss",
+      "name": "AWS News Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://aws.amazon.com/blogs/aws/feed/",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 3031,
+      "error": ""
+    },
+    {
+      "id": "airbnb_engineering",
+      "name": "Airbnb Engineering",
+      "category": "big_tech_labs",
+      "collect_url": "https://medium.com/feed/airbnb-engineering",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 2702,
+      "error": ""
+    },
+    {
+      "id": "amazon_science_blog",
+      "name": "Amazon Science",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.amazon.science/index.rss",
+      "status": "ok",
+      "items_fetched": 25,
+      "items_kept": 0,
+      "latency_ms": 7561,
+      "error": ""
+    },
+    {
+      "id": "gh_anthropics_claude_code",
+      "name": "Anthropic Claude Code Releases",
+      "category": "big_tech_labs",
+      "collect_url": "https://github.com/anthropics/claude-code/releases.atom",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 3515,
+      "error": ""
+    },
+    {
+      "id": "anthropic_status_rss",
+      "name": "Anthropic Status",
+      "category": "big_tech_labs",
+      "collect_url": "https://status.anthropic.com/history.rss",
+      "status": "ok",
+      "items_fetched": 25,
+      "items_kept": 1,
+      "latency_ms": 8906,
+      "error": ""
+    },
+    {
+      "id": "anyscale_blog",
+      "name": "Anyscale (Ray) Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.anyscale.com/rss.xml",
+      "status": "ok",
+      "items_fetched": 18,
+      "items_kept": 0,
+      "latency_ms": 7140,
+      "error": ""
+    },
+    {
+      "id": "xops_apple_ml",
+      "name": "Apple Ml",
+      "category": "big_tech_labs",
+      "collect_url": "https://machinelearning.apple.com/rss.xml",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 1125,
+      "error": ""
+    },
+    {
+      "id": "apple_apple_newsroom",
+      "name": "Apple Newsroom",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 1045,
+      "error": ""
+    },
+    {
+      "id": "xops_aws_ml",
+      "name": "Aws Ml",
+      "category": "big_tech_labs",
+      "collect_url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 3422,
+      "error": ""
+    },
+    {
+      "id": "gh_black_forest_labs_flux2",
+      "name": "Black Forest Labs FLUX2 Commits",
+      "category": "big_tech_labs",
+      "collect_url": "https://github.com/black-forest-labs/flux2/commits/main.atom",
+      "status": "ok",
+      "items_fetched": 12,
+      "items_kept": 0,
+      "latency_ms": 2296,
+      "error": ""
+    },
+    {
+      "id": "cncf_blog",
+      "name": "CNCF Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.cncf.io/blog/feed/",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 2,
+      "latency_ms": 7656,
+      "error": ""
+    },
+    {
+      "id": "character_ai_blog",
+      "name": "Character.AI Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://blog.character.ai/rss/",
+      "status": "ok",
+      "items_fetched": 15,
+      "items_kept": 0,
+      "latency_ms": 7077,
+      "error": ""
+    },
+    {
+      "id": "cloudflare_blog",
+      "name": "Cloudflare Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://blog.cloudflare.com/rss/",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 2593,
+      "error": ""
+    },
+    {
+      "id": "databricks_blog",
+      "name": "Databricks Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.databricks.com/feed",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 6889,
+      "error": ""
+    },
+    {
+      "id": "jacknaglieri_detection_at_scale",
+      "name": "Detection at Scale",
+      "category": "big_tech_labs",
+      "collect_url": "https://jacknaglieri.substack.com/feed",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 13391,
+      "error": ""
+    },
+    {
+      "id": "discord_blog",
+      "name": "Discord Engineering Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://discord.com/blog/rss.xml",
+      "status": "ok",
+      "items_fetched": 100,
+      "items_kept": 0,
+      "latency_ms": 1968,
+      "error": ""
+    },
+    {
+      "id": "docker_blog",
+      "name": "Docker Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://www.docker.com/blog/feed/",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 13656,
+      "error": ""
+    },
+    {
+      "id": "dropbox_tech",
+      "name": "Dropbox Tech Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://dropbox.tech/feed",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 7264,
+      "error": ""
+    },
+    {
+      "id": "github_changelog",
+      "name": "GitHub Changelog",
+      "category": "big_tech_labs",
+      "collect_url": "https://github.blog/changelog/feed/",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 1,
+      "latency_ms": 7733,
+      "error": ""
+    },
+    {
+      "id": "google_ai_blog",
+      "name": "Google AI Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://blog.google/technology/ai/rss/",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 4843,
+      "error": ""
+    },
+    {
+      "id": "google_cloud_ai_blog",
+      "name": "Google Cloud AI Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://cloudblog.withgoogle.com/products/ai-machine-learning/rss/",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 3952,
+      "error": ""
+    },
+    {
+      "id": "google_deepmind_blog",
+      "name": "Google DeepMind Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://deepmind.google/blog/rss.xml",
+      "status": "ok",
+      "items_fetched": 100,
+      "items_kept": 1,
+      "latency_ms": 1968,
+      "error": ""
+    },
+    {
+      "id": "deepmind_google_deepmind_news",
+      "name": "Google DeepMind News",
+      "category": "big_tech_labs",
+      "collect_url": "https://deepmind.com/blog/feed/basic",
+      "status": "ok",
+      "items_fetched": 100,
+      "items_kept": 1,
+      "latency_ms": 10000,
+      "error": ""
+    },
+    {
+      "id": "google_developers_blog",
+      "name": "Google Developers Blog",
+      "category": "big_tech_labs",
+      "collect_url": "https://developers.googleblog.com/feeds/posts/default",
+      "status": "ok",
+      "items_fetched": 20,
+      "items_kept": 0,
+      "latency_ms": 4827,
+      "error": ""
+    },
+    {
+      "id": "gh_google_gemini_gemini_cli",
+      "name": "Google Gemini CLI Releases",
+      "category": "big_tech_labs",
+      "collect_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+      "status": "ok",
+      "items_fetched": 10,
+      "items_kept": 0,
+      "latency_ms": 2421,
+      "error": ""
+    }
+  ]
+}

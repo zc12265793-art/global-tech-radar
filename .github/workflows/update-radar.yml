@@ -1,0 +1,87 @@
+name: Update Global Tech Radar & Deploy Pages
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_tier2:
+        description: "Force run Tier 2 broad 6h crawl now"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Fetch Tier 1 Core Radar (every 30 min)
+        run: |
+          python scripts/fetch_radar.py --tier tier1 --output-dir site --workers 32 --timeout 10
+
+      - name: Run or preserve Tier 2 Broad Radar (every 6h / manual / first run)
+        env:
+          FORCE_TIER2: ${{ inputs.run_tier2 }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          HOUR=$(date -u +%H)
+          MIN=$(date -u +%M)
+          SHOULD_RUN=false
+          if [ "$FORCE_TIER2" = "true" ]; then
+            SHOULD_RUN=true
+          elif [ "$((10#$HOUR % 6))" -eq 0 ] && [ "$((10#$MIN))" -lt 30 ]; then
+            SHOULD_RUN=true
+          fi
+
+          if [ "$SHOULD_RUN" = "false" ] && [ -n "$PAGES_BASE_URL" ]; then
+            BASE="${PAGES_BASE_URL%/}"
+            echo "Preserving existing Tier 2 artifacts from $BASE ..."
+            if curl -fsSL "$BASE/tier2_latest.json" -o site/tier2_latest.json.tmp; then
+              mv site/tier2_latest.json.tmp site/tier2_latest.json
+            else
+              rm -f site/tier2_latest.json.tmp
+            fi
+            if curl -fsSL "$BASE/tier2_brief.md" -o site/tier2_brief.md.tmp; then
+              mv site/tier2_brief.md.tmp site/tier2_brief.md
+            else
+              rm -f site/tier2_brief.md.tmp
+            fi
+          fi
+
+          if [ "$SHOULD_RUN" = "true" ] || [ ! -s site/tier2_latest.json ]; then
+            echo "Running Tier 2 broad radar crawl..."
+            python scripts/fetch_radar.py --tier tier2 --output-dir site --workers 40 --timeout 8
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Global Tech Radar Hub</title>
+    <link>./</link>
+    <description>0-Token automated global tech &amp; AI radar feed (deduplicated top 100 events).</description>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 28 Dec 2026 06:47:40 +0000</lastBuildDate>
+    <item>
+      <title>[🔥2源] Dedicated cryptanalysis safeguards for Gemini</title>
+      <link>https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</link>
+      <guid isPermaLink="true">https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</guid>
+      <category>big_tech_labs</category>
+      <pubDate>Sun, 27 Dec 2026 14:50:31 +0000</pubDate>
+      <description>[Google DeepMind Blog] Dedicated cryptanalysis safeguards for Gemini</description>
+    </item>
+    <item>
+      <title>Some Claude Code on the web and Claude Cowork sessions unresponsive</title>
+      <link>https://status.claude.com/incidents/vvbkfxvwkx5m</link>
+      <guid isPermaLink="true">https://status.claude.com/incidents/vvbkfxvwkx5m</guid>
+      <category>big_tech_labs</category>
+      <pubDate>Sun, 27 Dec 2026 13:14:16 +0000</pubDate>
+      <description>[Anthropic Status] Dec 27 , 13:14 UTC Resolved - The issue affecting Claude Code on the web and Claude Cowork has been resolved. Some files in cloud sessions may be missing or damaged as a result. Check files from sessions, chats and project threads used between 02:40 PT / 10:4…</description>
+    </item>
+    <item>
+      <title>Secret scanning adds Anthropic and Baseten detectors</title>
+      <link>https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/</link>
+      <guid isPermaLink="true">https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/</guid>
+      <category>big_tech_labs</category>
+      <pubDate>Sat, 26 Dec 2026 20:43:11 +0000</pubDate>
+      <description>[GitHub Changelog] This update expands secret scanning's detection coverage: The post Secret scanning adds Anthropic and Baseten detectors appeared first on The GitHub Blog .</description>
+    </item>
+    <item>
+      <title>When can you retire a signing algorithm?</title>
+      <link>https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/</link>
+      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/</guid>
+      <category>big_tech_labs</category>
+      <pubDate>Fri, 25 Dec 2026 12:30:00 +0000</pubDate>
+      <description>[CNCF Blog] A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...</description>
+    </item>
+    <item>
+      <title>When OpenTelemetry context survives a message broker, and when it doesn’t</title>
+      <link>https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/</link>
+      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/</guid>
+      <category>big_tech_labs</category>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
+      <description>[CNCF Blog] A request comes in over HTTP, a service publishes a message to Kafka, and another service picks it up. Both services create spans and nothing logs an error. But the consumer’s spans are in a different...</description>
+    </item>
+  </channel>
+</rss>

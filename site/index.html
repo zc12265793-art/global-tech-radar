@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Tech Radar Hub · 0-Token 实时情报站</title>
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--card:#151e2e;--border:#243047;--text:#e6edf7;--muted:#8b9bb4;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--hot:#fb923c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
+.wrap{max-width:1220px;margin:0 auto;padding:18px 16px 84px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.brand h1{margin:0;font-size:20px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.actions,.bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 11px;border-radius:8px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn:hover,.btn.active{border-color:var(--accent);color:var(--accent);background:#12243a}
+.btn.primary{background:#0c4a6e;border-color:var(--accent);color:#fff}
+.tier-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:12px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:16px;font-weight:700;margin-top:2px}
+.filter-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;margin:12px 0;display:grid;gap:10px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fgroup{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--border);padding:3px;border-radius:8px}
+.fbtn{background:transparent;border:0;color:var(--muted);padding:4px 9px;border-radius:6px;font-size:12px;cursor:pointer}
+.fbtn.active,.fbtn:hover{background:#12243a;color:var(--accent)}
+.search{flex:1;min-width:240px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none}
+.search:focus{border-color:var(--accent)}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.tab{background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+.chip.active,.tab.active,.chip:hover,.tab:hover{border-color:var(--accent);color:var(--text);background:#12243a}
+.hot-box{background:#161925;border:1px solid #4a2d1b;border-radius:12px;padding:12px 14px;margin:14px 0}
+.hot-box summary{cursor:pointer;font-size:15px;font-weight:700;color:#fdba74;user-select:none}
+.list{display:grid;gap:10px;margin-top:10px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+.item:hover{border-color:#3b5278}.item.selected{border-color:var(--accent);background:#142338}
+.chk{margin-top:4px;width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
+.body{flex:1;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:5px}
+.badge{background:#18263d;color:var(--accent);padding:1px 7px;border-radius:5px;font-size:11px}
+.b24{background:#113224;color:var(--ok)}.bhot{background:#3b1f12;color:var(--hot);font-weight:600}
+.btopic{background:#1e1b4b;color:#c4b5fd;padding:1px 6px;border-radius:5px;font-size:11px}
+.title{font-size:15px;font-weight:600;line-height:1.4;display:block;margin-bottom:4px}
+.summary{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-ops{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:7px;font-size:12px}
+.link-btn{background:none;border:0;color:#93c5fd;cursor:pointer;padding:0;font-size:12px}
+.link-btn:hover{text-decoration:underline}.link-btn.mute{color:var(--muted)}.link-btn.mute:hover{color:var(--err)}
+details.box{margin-top:7px;font-size:12px;color:var(--muted)}
+details.box summary{cursor:pointer;color:#93c5fd;user-select:none}
+.excerpt-body{margin-top:7px;padding:10px 12px;background:#0e1522;border:1px solid var(--border);border-radius:8px;color:#cbd5e1;white-space:pre-wrap;line-height:1.6;font-size:13px}
+details.box ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);background:#0f1623;position:sticky;top:0}
+.st-ok{color:var(--ok)}.st-err{color:var(--err)}.st-empty{color:#f59e0b}
+.empty{text-align:center;color:var(--muted);padding:36px 12px;border:1px dashed var(--border);border-radius:12px}
+.sel-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f2942;border:1px solid var(--accent);border-radius:12px;padding:9px 14px;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.55);z-index:40}
+.sel-bar.show{display:flex}
+.toast{position:fixed;bottom:66px;right:18px;background:#0f2942;border:1px solid var(--accent);color:var(--text);padding:9px 14px;border-radius:9px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1><span class="dot"></span>Global Tech Radar Hub</h1>
+      <div class="sub" id="subInfo">0-Token 全球前沿科技实时情报站 · 跨源去重聚类 · 正文摘录</div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="copyCurrent('brief')">复制 Brief</button>
+      <button class="btn" onclick="copyCurrent('json')">复制 JSON</button>
+      <a class="btn" id="openBrief" href="./latest_brief.md" target="_blank">Brief.md</a>
+      <a class="btn" href="./feed.xml" target="_blank">RSS</a>
+      <button class="btn" onclick="loadTier(S.tier, true)">刷新</button>
+    </div>
+  </header>
+  <div class="tier-bar">
+    <div class="bar">
+      <button class="btn active" id="btnTier1" onclick="loadTier('tier1', false)">⚡ Tier 1 核心（30分钟）</button>
+      <button class="btn" id="btnTier2" onclick="loadTier('tier2', false)">🌐 Tier 2 广谱（6小时）</button>
+    </div>
+    <div class="bar">
+      <button class="btn active" id="btnViewFeed" onclick="setView('feed')">📰 实时情报流</button>
+      <button class="btn" id="btnViewHealth" onclick="setView('health')">📊 数据与信源监控</button>
+    </div>
+  </div>
+  <section class="stats" id="stats"></section>
+  <div id="feedView">
+    <section class="filter-panel">
+      <div class="filter-row">
+        <input class="search" id="q" type="search" placeholder="搜索关键词（空格=AND，-词=排除，如 AI -trump -politics）" oninput="renderList()">
+        <div class="fgroup" id="fgTime"></div>
+        <div class="fgroup" id="fgHeat"></div>
+        <div class="fgroup" id="fgLang"></div>
+        <div class="fgroup" id="fgSort"></div>
+      </div>
+      <div class="chips" id="topicChips"></div>
+      <div class="bar" id="activePills"></div>
+    </section>
+    <details class="hot-box" id="hotBox" open style="display:none"></details>
+    <nav class="tabs" id="tabs"></nav>
+    <main class="list" id="list"></main>
+  </div>
+  <div id="healthView" style="display:none">
+    <section class="filter-panel">
+      <div class="filter-row">
+        <input class="search" id="hq" type="search" placeholder="筛选信源名称 / 分类 / 错误原因..." oninput="renderHealth()">
+        <div class="fgroup" id="hgStatus"></div>
+        <div class="fgroup" id="hgSort"></div>
+      </div>
+    </section>
+    <div class="table-wrap" id="healthTable"></div>
+  </div>
+</div>
+<div class="sel-bar" id="selBar">
+  <span id="selCount">已选 0 条</span>
+  <button class="btn primary" onclick="copySelectedForAgent()">📋 复制所选素材包给 Agent</button>
+  <button class="btn" onclick="clearSelected()">清空</button>
+</div>
+<div class="toast" id="toast"></div>
+<script id="radar-seed" type="application/json">{"meta": {"tier": "tier1", "generated_at_utc": "2026-12-28T06:47:40Z", "generated_at_cst": "2026-12-28 14:47:40", "config_file": "feeds_tier1_core_30min.json", "max_age_hours": 72, "sources_total": 25, "sources_ok": 25, "sources_error": 0, "health_rate_pct": 100.0, "total_items_72h": 5, "total_items_24h": 2, "elapsed_sec": 20.25, "clustering": {"raw_items": 6, "l1_url_deduped": 1, "l2_cluster_folded": 0, "final_events": 5, "multi_source_events": 1}, "excerpts": {"attempted": 5, "enriched": 2, "elapsed_sec": 6.11}, "topics": {"大模型/LLM": 2, "Agent/编程": 1, "开源发布": 1}, "categories": {"big_tech_labs": 5}}, "items": [{"title": "Dedicated cryptanalysis safeguards for Gemini", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/", "published_at": "2026-12-27T14:50:31Z", "published_ts": 1798383031, "is_24h": true, "summary": "", "source_id": "google_deepmind_blog", "source_name": "Google DeepMind Blog", "category": "big_tech_labs", "sub_category": "ai_lab_blog", "region_lang": "Global/en", "report_count": 2, "also_reported_by": [{"source_name": "Google DeepMind News", "category": "big_tech_labs", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/", "title": "Dedicated cryptanalysis safeguards for Gemini", "published_at": "2026-12-27T14:50:31Z"}], "topics": ["大模型/LLM"], "lang": "en", "full_excerpt": "Preventing the use of Gemini for breaking widely used cryptographic schemes\n\nModern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer. In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.\n\nEarlier this month, such progress prompted a December 2 advisory from the National Security Agency, Cybersecurity and Infrastructure Security Agency, and Office of the National Cyber Director, urging an accelerated migration to post-quantum encryption. We joined seven other AI labs and internet companies in pledging our efforts to support this critical transition.\n\nAfter extensive discussions with defenders and engagement with the U.S. government, and consistent with our existing restrictions on risks such as cyberattacks and chemica…"}, {"title": "Some Claude Code on the web and Claude Cowork sessions unresponsive", "url": "https://status.claude.com/incidents/vvbkfxvwkx5m", "published_at": "2026-12-27T13:14:16Z", "published_ts": 1798377256, "is_24h": true, "summary": "Dec 27 , 13:14 UTC Resolved - The issue affecting Claude Code on the web and Claude Cowork has been resolved. Some files in cloud sessions may be missing or damaged as a result. Check files from sessions, chats and project threads used between 02:40 PT / 10:4…", "source_id": "anthropic_status_rss", "source_name": "Anthropic Status", "category": "big_tech_labs", "sub_category": "ai_lab_status", "region_lang": "US/en", "report_count": 1, "also_reported_by": [], "topics": ["Agent/编程", "大模型/LLM"], "lang": "en"}, {"title": "Secret scanning adds Anthropic and Baseten detectors", "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/", "published_at": "2026-12-26T20:43:11Z", "published_ts": 1798317791, "is_24h": false, "summary": "This update expands secret scanning's detection coverage: The post Secret scanning adds Anthropic and Baseten detectors appeared first on The GitHub Blog .", "source_id": "github_changelog", "source_name": "GitHub Changelog", "category": "big_tech_labs", "sub_category": "cloud_dev_platform", "region_lang": "US/en", "report_count": 1, "also_reported_by": [], "topics": ["开源发布"], "lang": "en", "full_excerpt": "December 26, 2026 • 1 minute read\n\nThis update expands secret scanning's detection coverage:\n\nWhen a Baseten API key is found in a public repository, GitHub reports it to Baseten through the secret scanning partnership program so the key can be revoked or rotated.\n\nPartner alerts notify the secret issuer when a secret is found in a public repository through the secret scanning partnership program . User alerts notify you when a secret is found in your repository.\n\nThe following detectors are now included in push protection by default. When push protection is enabled, commits that contain these secrets are blocked.\n\nThese updates are free for public repositories and available for organization-owned private and internal repositories with GitHub Secret Protection.\n\nLearn more about secret scanning and see the full list of supported secrets ."}, {"title": "When can you retire a signing algorithm?", "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/", "published_at": "2026-12-25T12:30:00Z", "published_ts": 1798201800, "is_24h": false, "summary": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...", "source_id": "cncf_blog", "source_name": "CNCF Blog", "category": "big_tech_labs", "sub_category": "cloud_dev_platform", "region_lang": "Global/en", "report_count": 1, "also_reported_by": [], "topics": [], "lang": "en"}, {"title": "When OpenTelemetry context survives a message broker, and when it doesn’t", "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/", "published_at": "2026-12-25T12:00:00Z", "published_ts": 1798200000, "is_24h": false, "summary": "A request comes in over HTTP, a service publishes a message to Kafka, and another service picks it up. Both services create spans and nothing logs an error. But the consumer’s spans are in a different...", "source_id": "cncf_blog", "source_name": "CNCF Blog", "category": "big_tech_labs", "sub_category": "cloud_dev_platform", "region_lang": "Global/en", "report_count": 1, "also_reported_by": [], "topics": [], "lang": "en"}], "sources_health": [{"id": "aws_news_blog_rss", "name": "AWS News Blog", "category": "big_tech_labs", "collect_url": "https://aws.amazon.com/blogs/aws/feed/", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 3031, "error": ""}, {"id": "airbnb_engineering", "name": "Airbnb Engineering", "category": "big_tech_labs", "collect_url": "https://medium.com/feed/airbnb-engineering", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 2702, "error": ""}, {"id": "amazon_science_blog", "name": "Amazon Science", "category": "big_tech_labs", "collect_url": "https://www.amazon.science/index.rss", "status": "ok", "items_fetched": 25, "items_kept": 0, "latency_ms": 7561, "error": ""}, {"id": "gh_anthropics_claude_code", "name": "Anthropic Claude Code Releases", "category": "big_tech_labs", "collect_url": "https://github.com/anthropics/claude-code/releases.atom", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 3515, "error": ""}, {"id": "anthropic_status_rss", "name": "Anthropic Status", "category": "big_tech_labs", "collect_url": "https://status.anthropic.com/history.rss", "status": "ok", "items_fetched": 25, "items_kept": 1, "latency_ms": 8906, "error": ""}, {"id": "anyscale_blog", "name": "Anyscale (Ray) Blog", "category": "big_tech_labs", "collect_url": "https://www.anyscale.com/rss.xml", "status": "ok", "items_fetched": 18, "items_kept": 0, "latency_ms": 7140, "error": ""}, {"id": "xops_apple_ml", "name": "Apple Ml", "category": "big_tech_labs", "collect_url": "https://machinelearning.apple.com/rss.xml", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 1125, "error": ""}, {"id": "apple_apple_newsroom", "name": "Apple Newsroom", "category": "big_tech_labs", "collect_url": "https://www.apple.com/newsroom/rss-feed.rss", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 1045, "error": ""}, {"id": "xops_aws_ml", "name": "Aws Ml", "category": "big_tech_labs", "collect_url": "https://aws.amazon.com/blogs/machine-learning/feed/", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 3422, "error": ""}, {"id": "gh_black_forest_labs_flux2", "name": "Black Forest Labs FLUX2 Commits", "category": "big_tech_labs", "collect_url": "https://github.com/black-forest-labs/flux2/commits/main.atom", "status": "ok", "items_fetched": 12, "items_kept": 0, "latency_ms": 2296, "error": ""}, {"id": "cncf_blog", "name": "CNCF Blog", "category": "big_tech_labs", "collect_url": "https://www.cncf.io/blog/feed/", "status": "ok", "items_fetched": 10, "items_kept": 2, "latency_ms": 7656, "error": ""}, {"id": "character_ai_blog", "name": "Character.AI Blog", "category": "big_tech_labs", "collect_url": "https://blog.character.ai/rss/", "status": "ok", "items_fetched": 15, "items_kept": 0, "latency_ms": 7077, "error": ""}, {"id": "cloudflare_blog", "name": "Cloudflare Blog", "category": "big_tech_labs", "collect_url": "https://blog.cloudflare.com/rss/", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 2593, "error": ""}, {"id": "databricks_blog", "name": "Databricks Blog", "category": "big_tech_labs", "collect_url": "https://www.databricks.com/feed", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 6889, "error": ""}, {"id": "jacknaglieri_detection_at_scale", "name": "Detection at Scale", "category": "big_tech_labs", "collect_url": "https://jacknaglieri.substack.com/feed", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 13391, "error": ""}, {"id": "discord_blog", "name": "Discord Engineering Blog", "category": "big_tech_labs", "collect_url": "https://discord.com/blog/rss.xml", "status": "ok", "items_fetched": 100, "items_kept": 0, "latency_ms": 1968, "error": ""}, {"id": "docker_blog", "name": "Docker Blog", "category": "big_tech_labs", "collect_url": "https://www.docker.com/blog/feed/", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 13656, "error": ""}, {"id": "dropbox_tech", "name": "Dropbox Tech Blog", "category": "big_tech_labs", "collect_url": "https://dropbox.tech/feed", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 7264, "error": ""}, {"id": "github_changelog", "name": "GitHub Changelog", "category": "big_tech_labs", "collect_url": "https://github.blog/changelog/feed/", "status": "ok", "items_fetched": 10, "items_kept": 1, "latency_ms": 7733, "error": ""}, {"id": "google_ai_blog", "name": "Google AI Blog", "category": "big_tech_labs", "collect_url": "https://blog.google/technology/ai/rss/", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 4843, "error": ""}, {"id": "google_cloud_ai_blog", "name": "Google Cloud AI Blog", "category": "big_tech_labs", "collect_url": "https://cloudblog.withgoogle.com/products/ai-machine-learning/rss/", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 3952, "error": ""}, {"id": "google_deepmind_blog", "name": "Google DeepMind Blog", "category": "big_tech_labs", "collect_url": "https://deepmind.google/blog/rss.xml", "status": "ok", "items_fetched": 100, "items_kept": 1, "latency_ms": 1968, "error": ""}, {"id": "deepmind_google_deepmind_news", "name": "Google DeepMind News", "category": "big_tech_labs", "collect_url": "https://deepmind.com/blog/feed/basic", "status": "ok", "items_fetched": 100, "items_kept": 1, "latency_ms": 10000, "error": ""}, {"id": "google_developers_blog", "name": "Google Developers Blog", "category": "big_tech_labs", "collect_url": "https://developers.googleblog.com/feeds/posts/default", "status": "ok", "items_fetched": 20, "items_kept": 0, "latency_ms": 4827, "error": ""}, {"id": "gh_google_gemini_gemini_cli", "name": "Google Gemini CLI Releases", "category": "big_tech_labs", "collect_url": "https://github.com/google-gemini/gemini-cli/releases.atom", "status": "ok", "items_fetched": 10, "items_kept": 0, "latency_ms": 2421, "error": ""}]}</script>
+<script>
+const SEED_TIER1 = JSON.parse(document.getElementById('radar-seed').textContent || '{}');
+const CACHE = { tier1: SEED_TIER1, tier2: null };
+let DATA = SEED_TIER1;
+const S = {
+  tier: 'tier1', view: 'feed', cat: 'ALL', hours: 72, minHeat: 1, lang: 'all',
+  sort: 'time', topics: new Set(), onlySource: '', hStatus: 'all', hSort: 'kept',
+  selected: new Set(), muted: new Set(JSON.parse(localStorage.getItem('radar_muted_sources') || '[]'))
+};
+const CAT_ORDER = ['big_tech_labs','hard_tech_frontier','intl_tech_media','kol_bloggers_podcasts','research_think_tanks','realtime_boards_aggregators','github_awesome_lists','chinese_global_tech'];
+const CAT_LABELS = {big_tech_labs:'大厂与AI实验室',hard_tech_frontier:'前沿硬科技',intl_tech_media:'国际科技媒体',kol_bloggers_podcasts:'顶级博主与播客',research_think_tanks:'论文与智库',realtime_boards_aggregators:'实时榜单与社区',github_awesome_lists:'GitHub开源精选',chinese_global_tech:'中文国际硬核'};
+const TRACKS = ['大模型/LLM','Agent/编程','芯片/算力','具身/机器人','航天/太空','能源/核聚变','量子计算','AI生物','自动驾驶/XR','开源发布','商业/融资','政策/安全'];
+const catRank = c => {const i = CAT_ORDER.indexOf(c); return i === -1 ? 999 : i};
+const catName = c => CAT_LABELS[c] || c || '未分类';
+const esc = s => String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const qAttr = s => esc(s).replace(/'/g, "\\'");
+function fmtTime(iso){try{return new Date(iso).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}catch{return iso||''}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function saveMuted(){localStorage.setItem('radar_muted_sources', JSON.stringify([...S.muted]))}
+function currentFile(kind){return S.tier==='tier2'?(kind==='brief'?'tier2_brief.md':'tier2_latest.json'):(kind==='brief'?'latest_brief.md':'latest.json')}
+function copyText(txt, okMsg){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(okMsg)).catch(()=>toast('复制受限，请手动复制'))}
+function copyCurrent(kind){const f=currentFile(kind),u=location.protocol.startsWith('http')?new URL(f,location.href).href:f;copyText(u,'已复制: '+u)}
+function setView(v){
+  S.view=v;
+  document.getElementById('btnViewFeed').classList.toggle('active',v==='feed');
+  document.getElementById('btnViewHealth').classList.toggle('active',v==='health');
+  document.getElementById('feedView').style.display=v==='feed'?'block':'none';
+  document.getElementById('healthView').style.display=v==='health'?'block':'none';
+  if(v==='health') renderHealth();
+}
+function renderGroup(id, opts, cur, fn){
+  document.getElementById(id).innerHTML = opts.map(([v,lbl])=>`<button class="fbtn ${cur===v?'active':''}" onclick="${fn}(${typeof v==='number'?v:`'${v}'`})">${lbl}</button>`).join('');
+}
+function renderControls(){
+  renderGroup('fgTime', [[6,'6h'],[12,'12h'],[24,'24h'],[72,'72h']], S.hours, 'setHours');
+  renderGroup('fgHeat', [[1,'全部'],[2,'🔥≥2源'],[3,'🔥🔥≥3源']], S.minHeat, 'setHeat');
+  renderGroup('fgLang', [['all','全部语种'],['en','纯英文'],['zh','仅中文']], S.lang, 'setLang');
+  renderGroup('fgSort', [['heat','按共振热度'],['time','按最新发布']], S.sort, 'setSort');
+  const tc = {};
+  for(const it of (DATA.items||[])){for(const t of (it.topics||[])) tc[t]=(tc[t]||0)+1}
+  document.getElementById('topicChips').innerHTML = TRACKS.map(t=>
+    `<button class="chip ${S.topics.has(t)?'active':''}" onclick="toggleTopic('${qAttr(t)}')">${esc(t)} (${tc[t]||0})</button>`
+  ).join('');
+  const pills = [];
+  if(S.onlySource) pills.push(`<button class="btn active" onclick="clearSource()">仅看信源: ${esc(S.onlySource)} ✕</button>`);
+  if(S.topics.size) pills.push(`<button class="btn" onclick="clearTopics()">清空赛道 (${S.topics.size})</button>`);
+  if(S.muted.size) pills.push(`<button class="btn" onclick="restoreMuted()">已屏蔽 ${S.muted.size} 个源 · 一键还原</button>`);
+  document.getElementById('activePills').innerHTML = pills.join('');
+}
+function setHours(h){S.hours=h;renderControls();renderList()}
+function setHeat(n){S.minHeat=n;renderControls();renderList()}
+function setLang(l){S.lang=l;renderControls();renderList()}
+function setSort(s){S.sort=s;renderControls();renderList()}
+function toggleTopic(t){S.topics.has(t)?S.topics.delete(t):S.topics.add(t);renderControls();renderList()}
+function clearTopics(){S.topics.clear();renderControls();renderList()}
+function clearSource(){S.onlySource='';renderControls();renderList()}
+function muteSource(name){S.muted.add(name);saveMuted();toast('已屏蔽来源: '+name);renderControls();renderList()}
+function restoreMuted(){S.muted.clear();saveMuted();toast('已还原全部屏蔽来源');renderControls();renderList()}
+function jumpSource(name){S.onlySource=name;S.cat='ALL';setView('feed');renderControls();renderList();window.scrollTo({top:0,behavior:'smooth'})}
+function toggleSelect(url){S.selected.has(url)?S.selected.delete(url):S.selected.add(url);updateSelBar();renderList()}
+function clearSelected(){S.selected.clear();updateSelBar();renderList()}
+function updateSelBar(){
+  const n = S.selected.size;
+  document.getElementById('selCount').textContent = `已选 ${n} 条素材`;
+  document.getElementById('selBar').classList.toggle('show', n > 0);
+}
+function copySelectedForAgent(){
+  const byUrl = new Map((DATA.items||[]).map(x=>[x.url,x]));
+  const picked = [...S.selected].map(u=>byUrl.get(u)).filter(Boolean);
+  if(!picked.length) return;
+  const lines = [`# 精选科技情报素材包（共 ${picked.length} 条 · 来源 Global Tech Radar）`, ''];
+  picked.forEach((it, idx)=>{
+    lines.push(`## ${idx+1}. ${it.title}`);
+    lines.push(`- 时间: ${fmtTime(it.published_at)} | 分类: ${catName(it.category)} | 赛道: ${(it.topics||[]).join(', ')||'未打标'} | 来源: ${it.source_name}${it.report_count>=2?` (🔥${it.report_count}源共振)`:''}`);
+    lines.push(`- 主链接: ${it.url}`);
+    const body = it.full_excerpt || it.summary || '';
+    if(body) lines.push(`- 正文摘录:\n${body}`);
+    const also = it.also_reported_by || [];
+    if(also.length) lines.push(`- 同事件其他报道:\n${also.map(a=>`  - [${a.source_name}] ${a.title} (${a.url})`).join('\n')}`);
+    lines.push('');
+  });
+  copyText(lines.join('\n'), `已复制 ${picked.length} 条完整素材包，可直接贴给 Agent！`);
+}
+function cardHtml(it){
+  const rc = it.report_count || 1, also = it.also_reported_by || [], topics = it.topics || [];
+  const checked = S.selected.has(it.url);
+  const ex = it.full_excerpt || '';
+  const exHtml = ex ? `<details class="box"><summary>📖 展开正文摘录 (${ex.length}字)</summary><div class="excerpt-body">${esc(ex)}</div></details>` : '';
+  const alsoHtml = also.length ? `<details class="box"><summary>🔗 展开其余 ${also.length} 家同事件报道</summary><ul>${also.map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener">[${esc(a.source_name)}] ${esc(a.title)}</a></li>`).join('')}</ul></details>` : '';
+  return `<article class="item ${checked?'selected':''}"><input class="chk" type="checkbox" ${checked?'checked':''} onchange="toggleSelect('${qAttr(it.url)}')"><div class="body"><div class="meta">${rc>=2?`<span class="badge bhot">🔥 ${rc} 源报道</span>`:''}<span class="badge">${esc(catName(it.category))}</span>${it.is_24h?'<span class="badge b24">24h</span>':''}${topics.map(t=>`<span class="btopic">${esc(t)}</span>`).join('')}<span>${esc(it.source_name)}</span><span>· ${fmtTime(it.published_at)}</span></div><a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>${it.summary?`<div class="summary">${esc(it.summary)}</div>`:''}${exHtml}${alsoHtml}<div class="card-ops"><button class="link-btn mute" onclick="muteSource('${qAttr(it.source_name)}')">🚫 屏蔽此来源</button></div></div></article>`;
+}
+function renderAll(){
+  const m = DATA.meta || {}, cl = m.clustering || {}, ex = m.excerpts || {}, items = DATA.items || [];
+  document.getElementById('btnTier1').classList.toggle('active', S.tier==='tier1');
+  document.getElementById('btnTier2').classList.toggle('active', S.tier==='tier2');
+  document.getElementById('openBrief').href = './' + currentFile('brief');
+  document.getElementById('subInfo').textContent = `[${S.tier.toUpperCase()}] 更新(UTC+8): ${m.generated_at_cst || '-'} · 正文摘录: ${ex.enriched ?? 0} 篇 · 数据池: ${m.config_file || '-'}`;
+  const folded = (cl.l1_url_deduped||0) + (cl.l2_cluster_folded||0);
+  document.getElementById('stats').innerHTML = [
+    ['过去 24h / 72h 事件', `${m.total_items_24h ?? 0} / ${m.total_items_72h ?? items.length}`],
+    ['跨源共振 / 折叠重复', `${cl.multi_source_events ?? 0} 起 / -${folded}`],
+    ['已摘录正文', `${ex.enriched ?? 0} 篇`],
+    ['源健康率', `${m.sources_ok ?? 0}/${m.sources_total ?? 0} (${m.health_rate_pct ?? 0}%)`],
+  ].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('');
+
+  const hot = items.filter(x=>(x.report_count||1)>=2 && !S.muted.has(x.source_name)).sort((a,b)=>(b.report_count-a.report_count)||(b.published_ts-a.published_ts)).slice(0,20);
+  const hotBox = document.getElementById('hotBox');
+  if(hot.length){
+    hotBox.style.display = 'block';
+    hotBox.innerHTML = `<summary>🔥 跨源热点共振 Top ${hot.length}（点击可折叠/展开）</summary><div class="list">${hot.map(cardHtml).join('')}</div>`;
+  } else { hotBox.style.display = 'none'; }
+
+  const counts = {};
+  for(const it of items){const c=it.category||'未分类';counts[c]=(counts[c]||0)+1}
+  const cats = Object.entries(counts).sort((a,b)=>catRank(a[0])-catRank(b[0])||a[0].localeCompare(b[0]));
+  document.getElementById('tabs').innerHTML = [['ALL', items.length], ...cats].map(([c,n])=>
+    `<button class="tab ${S.cat===c?'active':''}" onclick="setCat('${qAttr(c)}')">${c==='ALL'?'全部':esc(catName(c))} (${n})</button>`
+  ).join('');
+  renderControls();
+  renderList();
+  if(S.view==='health') renderHealth();
+}
+function setCat(c){S.cat=c;renderAll()}
+function renderList(){
+  const rawQ = (document.getElementById('q').value||'').trim().toLowerCase();
+  const terms = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+  const pos = terms.filter(t=>!t.startsWith('-') || t.length<2);
+  const neg = terms.filter(t=>t.startsWith('-') && t.length>=2).map(t=>t.slice(1));
+  const refMs = Date.parse((DATA.meta||{}).generated_at_utc || '') || Date.now();
+  const cutoffTs = Math.floor((refMs - S.hours*3600*1000)/1000);
+
+  const items = (DATA.items||[]).filter(it=>{
+    if(S.muted.has(it.source_name)) return false;
+    if(S.onlySource && it.source_name !== S.onlySource) return false;
+    if(S.hours < 72 && (it.published_ts||0) < cutoffTs) return false;
+    if((it.report_count||1) < S.minHeat) return false;
+    if(S.lang !== 'all' && (it.lang||'en') !== S.lang) return false;
+    if(S.cat !== 'ALL' && (it.category||'未分类') !== S.cat) return false;
+    if(S.topics.size && !(it.topics||[]).some(t=>S.topics.has(t))) return false;
+    if(pos.length || neg.length){
+      const hay = `${it.title} ${it.source_name} ${it.summary} ${it.full_excerpt||''} ${(it.topics||[]).join(' ')} ${it.category}`.toLowerCase();
+      if(pos.some(t=>!hay.includes(t))) return false;
+      if(neg.some(t=>hay.includes(t))) return false;
+    }
+    return true;
+  }).sort((a,b)=>{
+    if(S.sort==='heat'){
+      const d = (b.report_count||1)-(a.report_count||1);
+      if(d!==0) return d;
+    } else if(S.cat==='ALL' && !S.onlySource){
+      const oa=a.category==='chinese_global_tech'?1:0, ob=b.category==='chinese_global_tech'?1:0;
+      if(oa!==ob) return oa-ob;
+    }
+    return (b.published_ts||0)-(a.published_ts||0);
+  });
+  const el = document.getElementById('list');
+  el.innerHTML = items.length ? items.slice(0,300).map(cardHtml).join('') : '<div class="empty">当前筛选条件下暂无动态</div>';
+}
+function setHStatus(v){S.hStatus=v;renderHealth()}
+function setHSort(v){S.hSort=v;renderHealth()}
+function renderHealth(){
+  renderGroup('hgStatus', [['all','全部状态'],['ok','正常(含空)'],['error','异常']], S.hStatus, 'setHStatus');
+  renderGroup('hgSort', [['kept','按抓取条数'],['latency','按延迟'],['status','按状态']], S.hSort, 'setHSort');
+  const q = (document.getElementById('hq').value||'').trim().toLowerCase();
+  const rows = (DATA.sources_health||[]).filter(h=>{
+    if(S.hStatus==='ok' && h.status==='error') return false;
+    if(S.hStatus==='error' && h.status!=='error') return false;
+    if(!q) return true;
+    return `${h.name} ${h.category} ${h.error} ${h.collect_url}`.toLowerCase().includes(q);
+  }).sort((a,b)=>{
+    if(S.hSort==='kept') return (b.items_kept-a.items_kept)||(a.latency_ms-b.latency_ms);
+    if(S.hSort==='latency') return (b.latency_ms-a.latency_ms);
+    return (a.status==='error'?0:1)-(b.status==='error'?0:1);
+  });
+  document.getElementById('healthTable').innerHTML = rows.length ? `<table><thead><tr><th>信源（点击只看该源）</th><th>分类</th><th>状态</th><th>保留/拉取</th><th>延迟</th><th>错误信息</th></tr></thead><tbody>${rows.slice(0,500).map(h=>`<tr><td><button class="link-btn" onclick="jumpSource('${qAttr(h.name)}')">${esc(h.name)}</button></td><td>${esc(catName(h.category))}</td><td class="st-${h.status==='error'?'err':(h.status==='empty'?'empty':'ok')}">${esc(h.status)}</td><td>${h.items_kept} / ${h.items_fetched}</td><td>${h.latency_ms}ms</td><td>${esc(h.error||'')}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">无匹配信源</div>';
+}
+async function loadTier(tier, force){
+  S.tier = tier; S.cat = 'ALL'; S.onlySource = '';
+  if(!force && CACHE[tier]){ DATA = CACHE[tier]; renderAll(); if(!location.protocol.startsWith('http')) return; }
+  if(!location.protocol.startsWith('http')){ toast(tier==='tier2'?'请通过 HTTP 或 GitHub Pages 查看 Tier 2':'本地文件模式已加载内置 Tier 1'); return; }
+  try{
+    const res = await fetch((tier==='tier2'?'./tier2_latest.json':'./latest.json')+'?t='+Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    CACHE[tier] = await res.json();
+    DATA = CACHE[tier];
+    renderAll();
+    if(force) toast(`已刷新 ${tier.toUpperCase()}`);
+  }catch(e){ toast(tier==='tier2'?'Tier 2 广谱池加载失败':'拉取失败，继续展示内置快照'); }
+}
+renderAll();
+if(location.protocol.startsWith('http')) loadTier('tier1', false);
+</script>
+</body>
+</html>
