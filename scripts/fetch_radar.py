@@ -29,6 +29,7 @@ from radar_outputs import (
 from radar_parsers import fetch_and_parse_source
 from radar_tags import tag_items
 from radar_utils import build_opener, load_feeds, normalize_url, resolve_proxy
+from radar_x_signals import DEFAULT_X_SIGNALS_URL, load_x_kol_signals
 from render_site import render_site
 
 TIER_DEFAULTS = {
@@ -132,6 +133,8 @@ def run_radar(
     max_age_hours: int,
     limit_feeds: int,
     do_render: bool,
+    x_signals_file: Path | None = None,
+    x_signals_url: str | None = None,
 ) -> dict[str, Any]:
     """Execute concurrent radar fetch, L1+L2 clustering, and write outputs."""
     t_start = time.monotonic()
@@ -149,6 +152,22 @@ def run_radar(
             items, health = fut.result()
             all_items.extend(items)
             sources_health.append(health)
+
+    x_kol_meta: dict[str, Any] = {"status": "disabled", "items_kept": 0, "rumors_isolated": 0, "is_stale": False}
+    unverified_x_rumors: list[dict[str, Any]] = []
+    if tier == "tier1":
+        x_items, unverified_x_rumors, x_kol_meta, x_health = load_x_kol_signals(
+            now_utc=now_utc,
+            max_age_hours=max_age_hours,
+            signals_file=x_signals_file,
+            signals_url=x_signals_url,
+            proxy=proxy,
+            timeout=timeout,
+        )
+        if x_items:
+            all_items.extend(x_items)
+        if x_kol_meta.get("status") != "disabled":
+            sources_health.append(x_health)
 
     all_items = _limit_github_releases_24h(all_items)
     clustered, cluster_stats = cluster_items(all_items, window_hours=48)
@@ -190,8 +209,10 @@ def run_radar(
             "excerpts": excerpt_stats,
             "topics": topic_counts,
             "categories": ordered_cats,
+            "x_kol": x_kol_meta,
         },
         "items": clustered,
+        "unverified_x_rumors": unverified_x_rumors,
         "sources_health": sources_health if tier == "tier1" else sorted(sources_health, key=lambda h: (-h["items_kept"], h["status"] != "error"))[:400],
     }
 
@@ -219,6 +240,8 @@ def main() -> int:
     parser.add_argument("--max-age-hours", type=int, default=72, help="Retain items published within N hours")
     parser.add_argument("--limit-feeds", type=int, default=0, help="Limit number of feeds for quick tests")
     parser.add_argument("--no-render", action="store_true", help="Skip HTML index generation")
+    parser.add_argument("--x-signals-file", default=None, help="Local path to Muse x_kol_signals.json")
+    parser.add_argument("--x-signals-url", default=DEFAULT_X_SIGNALS_URL, help="Remote URL to Muse x_kol_signals.json (pass empty string to disable)")
     args = parser.parse_args()
 
     defaults = TIER_DEFAULTS[args.tier]
@@ -240,6 +263,8 @@ def main() -> int:
         proxy=proxy, workers=workers, timeout=timeout,
         max_age_hours=args.max_age_hours, limit_feeds=args.limit_feeds,
         do_render=not args.no_render,
+        x_signals_file=Path(args.x_signals_file) if args.x_signals_file else None,
+        x_signals_url=(args.x_signals_url or None),
     )
     m = payload["meta"]
     cl = m["clustering"]

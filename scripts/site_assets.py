@@ -45,6 +45,10 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 .badge{background:#18263d;color:var(--accent);padding:1px 7px;border-radius:5px;font-size:11px}
 .b24{background:#113224;color:var(--ok)}.bhot{background:#3b1f12;color:var(--hot);font-weight:600}
 .btopic{background:#1e1b4b;color:#c4b5fd;padding:1px 6px;border-radius:5px;font-size:11px}
+.bxgrade{background:#3f1d2e;color:#f9a8d4;font-weight:700;padding:1px 6px;border-radius:5px;font-size:11px}
+.bxsig{background:#2a2210;color:#fcd34d;padding:1px 6px;border-radius:5px;font-size:11px}
+.rumor-box{background:#1c1610;border:1px solid #6b4423;border-radius:12px;padding:12px 14px;margin:16px 0}
+.rumor-box summary{cursor:pointer;font-size:14px;font-weight:700;color:#fbbf24;user-select:none}
 .title{font-size:15px;font-weight:600;line-height:1.4;display:block;margin-bottom:4px}
 .summary{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-ops{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:7px;font-size:12px}
@@ -107,6 +111,7 @@ th{color:var(--muted);background:#0f1623;position:sticky;top:0}
     <details class="hot-box" id="hotBox" open style="display:none"></details>
     <nav class="tabs" id="tabs"></nav>
     <main class="list" id="list"></main>
+    <details class="rumor-box" id="rumorBox" style="display:none"></details>
   </div>
   <div id="healthView" style="display:none">
     <section class="filter-panel">

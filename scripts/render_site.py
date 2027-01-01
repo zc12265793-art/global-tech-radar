@@ -24,8 +24,9 @@ const S = {
   sort: 'time', topics: new Set(), onlySource: '', hStatus: 'all', hSort: 'kept',
   selected: new Set(), muted: new Set(JSON.parse(localStorage.getItem('radar_muted_sources') || '[]'))
 };
-const CAT_ORDER = ['big_tech_labs','hard_tech_frontier','intl_tech_media','kol_bloggers_podcasts','research_think_tanks','realtime_boards_aggregators','github_awesome_lists','chinese_global_tech'];
-const CAT_LABELS = {big_tech_labs:'大厂与AI实验室',hard_tech_frontier:'前沿硬科技',intl_tech_media:'国际科技媒体',kol_bloggers_podcasts:'顶级博主与播客',research_think_tanks:'论文与智库',realtime_boards_aggregators:'实时榜单与社区',github_awesome_lists:'GitHub开源精选',chinese_global_tech:'中文国际硬核'};
+const CAT_ORDER = ['big_tech_labs','x_kol_realtime','hard_tech_frontier','intl_tech_media','kol_bloggers_podcasts','research_think_tanks','realtime_boards_aggregators','github_awesome_lists','chinese_global_tech'];
+const CAT_LABELS = {big_tech_labs:'大厂与AI实验室',x_kol_realtime:'X核心博主雷达',hard_tech_frontier:'前沿硬科技',intl_tech_media:'国际科技媒体',kol_bloggers_podcasts:'顶级博主与播客',research_think_tanks:'论文与智库',realtime_boards_aggregators:'实时榜单与社区',github_awesome_lists:'GitHub开源精选',chinese_global_tech:'中文国际硬核'};
+const X_SIG_LABELS = {hard_fact:'硬事实',conflict:'高信息差',user_impact:'切身利害',resonance:'独立共振',single_source:'单源爆料',org_signal:'组织动向',unverified_rumor:'待核实传闻'};
 const TRACKS = ['大模型/LLM','Agent/编程','芯片/算力','具身/机器人','航天/太空','能源/核聚变','量子计算','AI生物','自动驾驶/XR','开源发布','商业/融资','政策/安全'];
 const catRank = c => {const i = CAT_ORDER.indexOf(c); return i === -1 ? 999 : i};
 const catName = c => CAT_LABELS[c] || c || '未分类';
@@ -104,18 +105,24 @@ function cardHtml(it){
   const ex = it.full_excerpt || '';
   const exHtml = ex ? `<details class="box"><summary>📖 展开正文摘录 (${ex.length}字)</summary><div class="excerpt-body">${esc(ex)}</div></details>` : '';
   const alsoHtml = also.length ? `<details class="box"><summary>🔗 展开其余 ${also.length} 家同事件报道</summary><ul>${also.map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener">[${esc(a.source_name)}] ${esc(a.title)}</a></li>`).join('')}</ul></details>` : '';
-  return `<article class="item ${checked?'selected':''}"><input class="chk" type="checkbox" ${checked?'checked':''} onchange="toggleSelect('${qAttr(it.url)}')"><div class="body"><div class="meta">${rc>=2?`<span class="badge bhot">🔥 ${rc} 源报道</span>`:''}<span class="badge">${esc(catName(it.category))}</span>${it.is_24h?'<span class="badge b24">24h</span>':''}${topics.map(t=>`<span class="btopic">${esc(t)}</span>`).join('')}<span>${esc(it.source_name)}</span><span>· ${fmtTime(it.published_at)}</span></div><a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>${it.summary?`<div class="summary">${esc(it.summary)}</div>`:''}${exHtml}${alsoHtml}<div class="card-ops"><button class="link-btn mute" onclick="muteSource('${qAttr(it.source_name)}')">🚫 屏蔽此来源</button></div></div></article>`;
+  const xGradeHtml = it.x_grade && it.x_grade !== 'unverified_rumor' ? `<span class="bxgrade">${esc(it.x_grade)}级${it.x_score!=null?'·'+esc(it.x_score)+'分':''}</span>` : '';
+  const xSigHtml = (it.x_signals||[]).slice(0,3).map(s=>`<span class="bxsig">${esc(X_SIG_LABELS[s]||s)}</span>`).join('');
+  return `<article class="item ${checked?'selected':''}"><input class="chk" type="checkbox" ${checked?'checked':''} onchange="toggleSelect('${qAttr(it.url)}')"><div class="body"><div class="meta">${rc>=2?`<span class="badge bhot">🔥 ${rc} 源报道</span>`:''}${xGradeHtml}<span class="badge">${esc(catName(it.category))}</span>${it.is_24h?'<span class="badge b24">24h</span>':''}${xSigHtml}${topics.map(t=>`<span class="btopic">${esc(t)}</span>`).join('')}<span>${esc(it.source_name)}</span><span>· ${fmtTime(it.published_at)}</span></div><a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>${it.summary?`<div class="summary">${esc(it.summary)}</div>`:''}${exHtml}${alsoHtml}<div class="card-ops"><button class="link-btn mute" onclick="muteSource('${qAttr(it.source_name)}')">🚫 屏蔽此来源</button></div></div></article>`;
 }
 function renderAll(){
-  const m = DATA.meta || {}, cl = m.clustering || {}, ex = m.excerpts || {}, items = DATA.items || [];
+  const m = DATA.meta || {}, cl = m.clustering || {}, ex = m.excerpts || {}, xk = m.x_kol || {}, items = DATA.items || [];
   document.getElementById('btnTier1').classList.toggle('active', S.tier==='tier1');
   document.getElementById('btnTier2').classList.toggle('active', S.tier==='tier2');
   document.getElementById('openBrief').href = './' + currentFile('brief');
   document.getElementById('subInfo').textContent = `[${S.tier.toUpperCase()}] 更新(UTC+8): ${m.generated_at_cst || '-'} · 正文摘录: ${ex.enriched ?? 0} 篇 · 数据池: ${m.config_file || '-'}`;
   const folded = (cl.l1_url_deduped||0) + (cl.l2_cluster_folded||0);
+  const xStatVal = xk.status && xk.status !== 'disabled'
+    ? `${xk.items_kept ?? 0} 条${xk.is_stale ? ' (⚠️陈旧)' : (xk.age_minutes != null ? ` (${Math.round(xk.age_minutes)}m前)` : '')}`
+    : '未接入';
   document.getElementById('stats').innerHTML = [
     ['过去 24h / 72h 事件', `${m.total_items_24h ?? 0} / ${m.total_items_72h ?? items.length}`],
     ['跨源共振 / 折叠重复', `${cl.multi_source_events ?? 0} 起 / -${folded}`],
+    ['X 核心博主雷达', xStatVal],
     ['已摘录正文', `${ex.enriched ?? 0} 篇`],
     ['源健康率', `${m.sources_ok ?? 0}/${m.sources_total ?? 0} (${m.health_rate_pct ?? 0}%)`],
   ].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('');
@@ -126,6 +133,15 @@ function renderAll(){
     hotBox.style.display = 'block';
     hotBox.innerHTML = `<summary>🔥 跨源热点共振 Top ${hot.length}（点击可折叠/展开）</summary><div class="list">${hot.map(cardHtml).join('')}</div>`;
   } else { hotBox.style.display = 'none'; }
+
+  const rumors = DATA.unverified_x_rumors || [];
+  const rumorBox = document.getElementById('rumorBox');
+  if(rumorBox){
+    if(rumors.length){
+      rumorBox.style.display = 'block';
+      rumorBox.innerHTML = `<summary>⚠️ 待核实 X 传闻隔离区（${rumors.length} 条，严禁混入已核实正榜，点击展开）</summary><div class="list">${rumors.map(cardHtml).join('')}</div>`;
+    } else { rumorBox.style.display = 'none'; }
+  }
 
   const counts = {};
   for(const it of items){const c=it.category||'未分类';counts[c]=(counts[c]||0)+1}

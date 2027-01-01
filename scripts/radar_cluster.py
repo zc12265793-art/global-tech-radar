@@ -10,12 +10,13 @@ from typing import Any
 AUTHORITY_RANK = {
     "big_tech_labs": 0,
     "hard_tech_frontier": 1,
-    "research_think_tanks": 2,
-    "kol_bloggers_podcasts": 3,
-    "intl_tech_media": 4,
-    "realtime_boards_aggregators": 5,
-    "github_awesome_lists": 6,
-    "chinese_global_tech": 7,
+    "x_kol_realtime": 2,
+    "research_think_tanks": 3,
+    "kol_bloggers_podcasts": 4,
+    "intl_tech_media": 5,
+    "realtime_boards_aggregators": 6,
+    "github_awesome_lists": 7,
+    "chinese_global_tech": 8,
 }
 
 EN_STOP = {
@@ -181,7 +182,8 @@ def cluster_items(items: list[dict[str, Any]], window_hours: int = 48) -> tuple[
             seen_sources.add(sname)
             also.append(_also_entry(m))
 
-        primary["report_count"] = 1 + len(also)
+        seed_rc = max(1, int(primary.get("x_resonance_seed") or 1))
+        primary["report_count"] = max(seed_rc, 1 + len(also))
         primary["also_reported_by"] = also
         if primary["report_count"] > 1:
             multi_source_events += 1

@@ -39,9 +39,33 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Sync Muse X KOL signals snapshot (with last-good fallback)
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p site
+          RAW_URL="https://raw.githubusercontent.com/${{ github.repository }}/x-signals-data/data/x_kol_signals.json"
+          if curl -fsSL "$RAW_URL" -o site/x_kol_signals.json.tmp && python -c "import json,sys; d=json.load(open('site/x_kol_signals.json.tmp',encoding='utf-8')); assert isinstance(d.get('items'), list)"; then
+            mv site/x_kol_signals.json.tmp site/x_kol_signals.json
+            echo "Loaded fresh x_kol_signals.json from x-signals-data branch."
+          else
+            rm -f site/x_kol_signals.json.tmp
+            if [ -n "$PAGES_BASE_URL" ] && curl -fsSL "${PAGES_BASE_URL%/}/x_kol_signals.json" -o site/x_kol_signals.json.tmp; then
+              mv site/x_kol_signals.json.tmp site/x_kol_signals.json
+              echo "Preserved last-good x_kol_signals.json from GitHub Pages."
+            else
+              rm -f site/x_kol_signals.json.tmp
+              echo "No x_kol_signals.json available yet; proceeding without blocking RSS build."
+            fi
+          fi
+
       - name: Fetch Tier 1 Core Radar (every 30 min)
         run: |
-          python scripts/fetch_radar.py --tier tier1 --output-dir site --workers 32 --timeout 10
+          if [ -s site/x_kol_signals.json ]; then
+            python scripts/fetch_radar.py --tier tier1 --output-dir site --workers 32 --timeout 10 --x-signals-file site/x_kol_signals.json --x-signals-url ""
+          else
+            python scripts/fetch_radar.py --tier tier1 --output-dir site --workers 32 --timeout 10 --x-signals-url ""
+          fi
 
       - name: Run or preserve Tier 2 Broad Radar (every 6h / manual / first run)
         env:

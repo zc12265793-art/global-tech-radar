@@ -15,6 +15,7 @@ CST = timezone(timedelta(hours=8))
 
 CATEGORY_ORDER = (
     "big_tech_labs",
+    "x_kol_realtime",
     "hard_tech_frontier",
     "intl_tech_media",
     "kol_bloggers_podcasts",
@@ -26,6 +27,7 @@ CATEGORY_ORDER = (
 
 CATEGORY_BRIEF_QUOTA = {
     "big_tech_labs": 24,
+    "x_kol_realtime": 24,
     "hard_tech_frontier": 20,
     "intl_tech_media": 20,
     "kol_bloggers_podcasts": 20,
@@ -37,6 +39,7 @@ CATEGORY_BRIEF_QUOTA = {
 
 CATEGORY_LABELS = {
     "big_tech_labs": "大厂与 AI 实验室",
+    "x_kol_realtime": "X 核心博主雷达",
     "hard_tech_frontier": "前沿硬科技",
     "intl_tech_media": "国际主流科技媒体",
     "kol_bloggers_podcasts": "顶级博主与播客",
@@ -132,8 +135,16 @@ def write_latest_brief_md(
         f"- 事件统计: 72h 独立事件 {meta['total_items_72h']} 条（24h: {meta['total_items_24h']} 条）"
         f" | 跨源共振: {cl.get('multi_source_events', len(resonant))} 起 | 折叠重复: {cl.get('l1_url_deduped', 0) + cl.get('l2_cluster_folded', 0)} 条",
         f"- 源健康度: {meta['sources_ok']}/{meta['sources_total']} ({meta['health_rate_pct']}%)",
-        "",
     ]
+    xk = meta.get("x_kol")
+    if isinstance(xk, dict) and xk.get("status") not in (None, "disabled"):
+        age_txt = f"{xk['age_minutes']}m前" if xk.get("age_minutes") is not None else "未知时间"
+        stale_txt = " [⚠️已陈旧>6h]" if xk.get("is_stale") else ""
+        lines.append(
+            f"- X 核心博主通道 ({xk.get('source_account') or 'Muse'}): 入榜 {xk.get('items_kept', 0)} 条"
+            f" | 隔离传闻 {xk.get('rumors_isolated', 0)} 条 | 快照 {age_txt}{stale_txt}"
+        )
+    lines.append("")
 
     if resonant:
         lines.append(f"## 🔥 跨源热点共振 Top {len(resonant)}")
